@@ -71,6 +71,7 @@ def create_app(config=None):
     def index():
         q = request.args.get('q', '').strip()
         search_term = q.replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_')
+        # Search values are bound as parameters.
         products = get_db().execute(
             "SELECT id, name, description, price_cents FROM products "
             "WHERE name LIKE ? ESCAPE '\\' OR description LIKE ? ESCAPE '\\' ORDER BY id",
